@@ -18,13 +18,15 @@
     --muted: #8da1bd;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     background:
-      radial-gradient(ellipse at 80% 0%, #142e53 0%, transparent 40%),
-      var(--bg);
+        radial-gradient(ellipse at 80% 0%, #142e53 0%, transparent 40%),
+        var(--bg);
     color: var(--text);
     font-family: 'Vazirmatn', sans-serif;
     min-height: 100vh;
@@ -50,12 +52,27 @@ header {
     direction: ltr;
 }
 
-.logo span { color: var(--blue); }
+.logo span {
+    color: var(--blue);
+}
 
 .tag {
     color: var(--muted);
     font-size: 12px;
     direction: ltr;
+}
+
+.portfolio-link {
+    color: #65b5ff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    direction: ltr;
+    transition: .2s;
+}
+
+.portfolio-link:hover {
+    color: white;
 }
 
 .hero {
@@ -92,7 +109,9 @@ header {
     margin-top: 20px;
 }
 
-.search:focus { border-color: var(--blue); }
+.search:focus {
+    border-color: var(--blue);
+}
 
 .section-title {
     margin: 38px 0 20px;
@@ -101,7 +120,7 @@ header {
 
 .categories {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(170px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 14px;
 }
 
@@ -114,26 +133,34 @@ header {
     transition: .2s;
 }
 
-.category:hover, .category.active {
+.category:hover,
+.category.active {
     border-color: var(--blue);
     background: #172a48;
 }
 
-.category strong { display: block; margin-top: 8px; }
-.category small { color: var(--muted); }
+.category strong {
+    display: block;
+    margin-top: 8px;
+}
+
+.category small {
+    color: var(--muted);
+}
 
 .files {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 17px;
 }
 
 .file {
-    background: linear-gradient(145deg,#14233c,#0f192c);
+    background: linear-gradient(145deg, #14233c, #0f192c);
     border: 1px solid var(--border);
     padding: 22px;
     border-radius: 15px;
     transition: .2s;
+    min-width: 0;
 }
 
 .file:hover {
@@ -145,20 +172,74 @@ header {
     font-size: 28px;
 }
 
-.file h3 { font-size: 16px; }
+.file h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
 
 .file p {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.file-meta {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 12px;
+    direction: rtl;
+}
+
+.file-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
 }
 
 .file a {
-    display: inline-block;
-    margin-top: 12px;
-    color: var(--blue);
+    display: block;
+    text-align: center;
+    padding: 11px;
+    border-radius: 9px;
     text-decoration: none;
     font-size: 13px;
+    transition: .2s;
+}
+
+.view-btn {
+    color: var(--blue);
+    border: 1px solid var(--blue);
+}
+
+.view-btn:hover {
+    background: #172f50;
+}
+
+.download-btn {
+    color: white;
+    background: #1676d2;
+}
+
+.download-btn:hover {
+    background: #258ce9;
+}
+
+.empty {
+    color: var(--muted);
+    padding: 25px 0;
+    display: none;
+    text-align: center;
+}
+
+.error {
+    color: #ff8585;
+    background: #351c2b;
+    border: 1px solid #71364b;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 2;
 }
 
 footer {
@@ -170,15 +251,16 @@ footer {
     font-size: 12px;
 }
 
-.empty {
-    color: var(--muted);
-    padding: 25px 0;
-    display: none;
-}
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 29px;
+    }
 
-@media(max-width:600px) {
-    .hero h1 { font-size: 29px; }
-    header { align-items: flex-start; gap: 10px; }
+    header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
 }
 </style>
 </head>
@@ -186,160 +268,94 @@ footer {
 <body>
 <div class="container">
 
-
 <header>
     <div class="logo">MPOUR<span>.</span>FILES</div>
 
-    <div style="display:flex; align-items:center; gap:22px; flex-wrap:wrap;">
-
-     
-        <a
-            href="https://mpour.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            style="
-                color:#65b5ff;
-                text-decoration:none;
-                font-size:12px;
-                font-weight:600;
-                direction:ltr;
-                transition:.2s;
-            "
-            onmouseover="this.style.color='#ffffff'"
-            onmouseout="this.style.color='#65b5ff'"
-        >  
-            <div class="tagline">     
-            Abolfazl Mohammadpour-PortfolioSite ↗
-             </div>
-        </a>
-
-    </div>
+    <a
+        class="portfolio-link"
+        href="https://mpour.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Abolfazl Mohammadpour - PortfolioSite ↗
+    </a>
 </header>
 
 <section class="hero">
     <small>MY DIGITAL WORKSPACE / 2026</small>
+
     <h1>آرشیو دیجیتال من</h1>
+
     <p>
         مجموعه‌ای از پروژه‌ها، گزارش‌ها، مستندات
         و فعالیت‌های من در یک فضای یکپارچه.
     </p>
 
     <input
-      class="search"
-      id="search"
-      placeholder="جست‌وجو در فایل‌ها و پروژه‌ها..."
-      oninput="filterFiles()"
+        class="search"
+        id="search"
+        type="search"
+        placeholder="جست‌وجو در فایل‌ها و پروژه‌ها..."
     >
 </section>
 
 <h2 class="section-title">دسته‌بندی‌ها</h2>
 
 <div class="categories">
-    <div class="category active" onclick="selectCategory('all',this)">
-        📁 <strong>همه فایل‌ها</strong>
+
+    <div class="category active"
+         onclick="selectCategory('all', this)">
+        📁
+        <strong>همه فایل‌ها</strong>
         <small>مشاهده تمام آرشیو</small>
     </div>
 
-    <div class="category" onclick="selectCategory('reports',this)">
-        📊 <strong>گزارش‌ها</strong>
+    <div class="category"
+         onclick="selectCategory('reports', this)">
+        📊
+        <strong>گزارش‌ها</strong>
         <small>Reports & Documents</small>
     </div>
 
-    <div class="category" onclick="selectCategory('design',this)">
-        🎨 <strong>طراحی و گرافیک</strong>
+    <div class="category"
+         onclick="selectCategory('design', this)">
+        🎨
+        <strong>طراحی و گرافیک</strong>
         <small>Design & Graphics</small>
     </div>
 
-    <div class="category" onclick="selectCategory('data',this)">
-        📈 <strong>داده و تحلیل</strong>
+    <div class="category"
+         onclick="selectCategory('data', this)">
+        📈
+        <strong>داده و تحلیل</strong>
         <small>Data & Analytics</small>
     </div>
 
-    <div class="category" onclick="selectCategory('software',this)">
-        💻 <strong>پروژه‌های نرم‌افزاری</strong>
+    <div class="category"
+         onclick="selectCategory('software', this)">
+        💻
+        <strong>پروژه‌های نرم‌افزاری</strong>
         <small>Software Projects</small>
     </div>
 
-    <div class="category" onclick="selectCategory('university',this)">
-        🎓 <strong>دانشگاه</strong>
+    <div class="category"
+         onclick="selectCategory('university', this)">
+        🎓
+        <strong>دانشگاه</strong>
         <small>University</small>
     </div>
+
 </div>
 
-<h2 class="section-title">فایل‌های آرشیو</h2>
+<h2 class="section-title" id="archiveTitle">
+    فایل‌های آرشیو
+</h2>
 
 <div class="files" id="files"></div>
 
-
-<article class="file" data-category="reports">
-
-    <div class="file-icon">📄</div>
-
-    <h3>گزارش محتوایی مرکز فاوا</h3>
-
-    <p>
-        گزارش عملکرد تولید محتوا و محصولات
-        مرکز فناوری اطلاعات و ارتباطات
-        دانشگاه فردوسی مشهد
-        <br>
-        آذر ۱۴۰۵ | PDF | چهار صفحه
-    </p>
-
-    <a
-      href="/files/reports/content-report-fava-azar-1405.pdf"
-      target="_blank"
-      rel="noopener">
-      مشاهده گزارش ↗
-    </a>
-
-    <a
-      href="/files/reports/content-report-fava-azar-1405.pdf"
-      download="content-report-fava-azar-1405.pdf"
-      style="
-        display:block;
-        background:#1676d2;
-        color:white;
-        text-align:center;
-        padding:12px;
-        border-radius:9px;
-        margin-top:15px;
-      ">
-      دانلود PDF ↓
-    </a>
-
-</article>   
-
-    <article class="file" data-category="design">
-        <div class="file-icon">🎨</div>
-        <h3>نمونه پروژه طراحی</h3>
-        <p>آثار گرافیکی و طراحی‌های دیجیتال</p>
-        <a href="#">مشاهده فایل ←</a>
-    </article>
-
-    <article class="file" data-category="data">
-        <div class="file-icon">📊</div>
-        <h3>پروژه تحلیل داده</h3>
-        <p>تحلیل‌های آماری و داشبوردهای اطلاعاتی</p>
-        <a href="#">مشاهده فایل ←</a>
-    </article>
-
-    <article class="file" data-category="software">
-        <div class="file-icon">💻</div>
-        <h3>پروژه نرم‌افزاری</h3>
-        <p>ابزارها و اپلیکیشن‌های توسعه‌یافته</p>
-        <a href="#">مشاهده فایل ←</a>
-    </article>
-
-    <article class="file" data-category="university">
-        <div class="file-icon">🎓</div>
-        <h3>مستندات دانشگاهی</h3>
-        <p>جزوات، تمرین‌ها و پروژه‌های دانشگاهی</p>
-        <a href="#">مشاهده فایل ←</a>
-    </article>
-
+<div class="empty" id="empty">
+    فایلی پیدا نشد.
 </div>
-
-<div class="empty" id="empty">فایلی پیدا نشد.</div>
 
 <footer>
     MPOUR FILES · PERSONAL DIGITAL ARCHIVE
@@ -364,7 +380,7 @@ const categoryTitles = {
 };
 
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
+    return String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
@@ -374,49 +390,84 @@ function escapeHTML(value) {
 }
 
 function formatSize(bytes) {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024)
+    bytes = Number(bytes) || 0;
+
+    if (bytes < 1024) {
+        return bytes + ' B';
+    }
+
+    if (bytes < 1024 * 1024) {
         return (bytes / 1024).toFixed(1) + ' KB';
+    }
 
     return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
 }
 
 async function loadFiles() {
+
     const container = document.getElementById('files');
 
+    container.innerHTML =
+        '<p style="color:#8da1bd">در حال دریافت فهرست فایل‌ها...</p>';
+
     try {
-        const response = await fetch('/files.json?v=' + Date.now());
+
+        const response = await fetch(
+            '/files.json?v=' + Date.now(),
+            { cache: 'no-store' }
+        );
 
         if (!response.ok) {
-            throw new Error('Cannot load files.json');
+            throw new Error(
+                'خطای HTTP: ' + response.status
+            );
         }
 
-        allFiles = await response.json();
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error('ساختار files.json معتبر نیست.');
+        }
+
+        allFiles = data;
 
         renderFiles();
 
     } catch (error) {
-        container.innerHTML =
-            '<p style="color:#ff8585">خطا در دریافت فهرست فایل‌ها. کمی بعد دوباره تلاش کنید.</p>';
 
-        console.error(error);
+        console.error('Archive error:', error);
+
+        container.innerHTML = `
+            <div class="error">
+                دریافت یا پردازش فهرست فایل‌ها با مشکل مواجه شد.
+                <br>
+                جزئیات خطا: ${escapeHTML(error.message)}
+            </div>
+        `;
     }
 }
 
 function renderFiles() {
+
     const container = document.getElementById('files');
+    const empty = document.getElementById('empty');
 
     const query = document.getElementById('search')
         .value.trim().toLowerCase();
 
     const filtered = allFiles.filter(file => {
+
         const categoryMatch =
             currentCategory === 'all' ||
             file.category === currentCategory;
 
-        const searchMatch =
-            (file.title + ' ' + file.filename + ' ' +
-             file.categoryName).toLowerCase().includes(query);
+        const searchText = [
+            file.title,
+            file.filename,
+            file.categoryName
+        ].join(' ').toLowerCase();
+
+        const searchMatch = searchText.includes(query);
 
         return categoryMatch && searchMatch;
     });
@@ -424,24 +475,27 @@ function renderFiles() {
     document.getElementById('archiveTitle').textContent =
         categoryTitles[currentCategory];
 
-    document.getElementById('empty').style.display =
+    empty.style.display =
         filtered.length ? 'none' : 'block';
 
     container.innerHTML = filtered.map(file => {
-        const url = encodeURI(file.url);
-        const title = escapeHTML(file.title);
-        const filename = escapeHTML(file.filename);
-        const icon = escapeHTML(file.icon);
-        const category = escapeHTML(file.categoryName);
+
+        const url = encodeURI(file.url || '#');
+
+        const title = escapeHTML(file.title || file.filename);
+        const filename = escapeHTML(file.filename || '');
+        const icon = escapeHTML(file.icon || '📁');
+        const category = escapeHTML(file.categoryName || '');
+        const extension = escapeHTML(
+            (file.extension || '').toUpperCase()
+        );
 
         const canPreview =
-            file.extension === '.pdf' ||
-            ['.png', '.jpg', '.jpeg', '.webp', '.gif']
-                .includes(file.extension);
+            ['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.gif']
+            .includes((file.extension || '').toLowerCase());
 
         return `
-            <article class="file"
-                data-category="${escapeHTML(file.category)}">
+            <article class="file">
 
                 <div class="file-icon">${icon}</div>
 
@@ -450,37 +504,50 @@ function renderFiles() {
                 <p>${filename}</p>
 
                 <div class="file-meta">
-                    ${category} | ${file.extension.toUpperCase()} |
+                    ${category}
+                    |
+                    ${extension}
+                    |
                     ${formatSize(file.size)}
                 </div>
 
                 <div class="file-actions">
 
                     ${canPreview ? `
-                    <a class="view-btn"
-                       href="${url}"
-                       target="_blank"
-                       rel="noopener">
-                       مشاهده فایل ↗
-                    </a>` : ''}
+                        <a
+                            class="view-btn"
+                            href="${url}"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            مشاهده فایل ↗
+                        </a>
+                    ` : ''}
 
-                    <a class="download-btn"
-                       href="${url}"
-                       download="${filename}">
-                       دانلود ↓
+                    <a
+                        class="download-btn"
+                        href="${url}"
+                        download="${filename}"
+                    >
+                        دانلود فایل ↓
                     </a>
 
                 </div>
+
             </article>
         `;
+
     }).join('');
 }
 
 function selectCategory(category, element) {
+
     currentCategory = category;
 
     document.querySelectorAll('.category')
-        .forEach(item => item.classList.remove('active'));
+        .forEach(item => {
+            item.classList.remove('active');
+        });
 
     element.classList.add('active');
 

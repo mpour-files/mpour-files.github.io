@@ -268,7 +268,7 @@ footer {
 
 <h2 class="section-title">فایل‌های آرشیو</h2>
 
-<div class="files" id="files">
+<div class="files" id="files"></div>
 
 
 <article class="file" data-category="reports">
@@ -350,43 +350,148 @@ footer {
 </div>
 
 <script>
+
 let currentCategory = 'all';
+let allFiles = [];
+
+const categoryTitles = {
+    all: 'فایل‌های آرشیو',
+    reports: 'گزارش‌ها و مستندات',
+    design: 'طراحی و گرافیک',
+    data: 'داده و تحلیل',
+    software: 'پروژه‌های نرم‌افزاری',
+    university: 'فایل‌های دانشگاهی'
+};
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[char]);
+}
+
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024)
+        return (bytes / 1024).toFixed(1) + ' KB';
+
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+async function loadFiles() {
+    const container = document.getElementById('files');
+
+    try {
+        const response = await fetch('/files.json?v=' + Date.now());
+
+        if (!response.ok) {
+            throw new Error('Cannot load files.json');
+        }
+
+        allFiles = await response.json();
+
+        renderFiles();
+
+    } catch (error) {
+        container.innerHTML =
+            '<p style="color:#ff8585">خطا در دریافت فهرست فایل‌ها. کمی بعد دوباره تلاش کنید.</p>';
+
+        console.error(error);
+    }
+}
+
+function renderFiles() {
+    const container = document.getElementById('files');
+
+    const query = document.getElementById('search')
+        .value.trim().toLowerCase();
+
+    const filtered = allFiles.filter(file => {
+        const categoryMatch =
+            currentCategory === 'all' ||
+            file.category === currentCategory;
+
+        const searchMatch =
+            (file.title + ' ' + file.filename + ' ' +
+             file.categoryName).toLowerCase().includes(query);
+
+        return categoryMatch && searchMatch;
+    });
+
+    document.getElementById('archiveTitle').textContent =
+        categoryTitles[currentCategory];
+
+    document.getElementById('empty').style.display =
+        filtered.length ? 'none' : 'block';
+
+    container.innerHTML = filtered.map(file => {
+        const url = encodeURI(file.url);
+        const title = escapeHTML(file.title);
+        const filename = escapeHTML(file.filename);
+        const icon = escapeHTML(file.icon);
+        const category = escapeHTML(file.categoryName);
+
+        const canPreview =
+            file.extension === '.pdf' ||
+            ['.png', '.jpg', '.jpeg', '.webp', '.gif']
+                .includes(file.extension);
+
+        return `
+            <article class="file"
+                data-category="${escapeHTML(file.category)}">
+
+                <div class="file-icon">${icon}</div>
+
+                <h3>${title}</h3>
+
+                <p>${filename}</p>
+
+                <div class="file-meta">
+                    ${category} | ${file.extension.toUpperCase()} |
+                    ${formatSize(file.size)}
+                </div>
+
+                <div class="file-actions">
+
+                    ${canPreview ? `
+                    <a class="view-btn"
+                       href="${url}"
+                       target="_blank"
+                       rel="noopener">
+                       مشاهده فایل ↗
+                    </a>` : ''}
+
+                    <a class="download-btn"
+                       href="${url}"
+                       download="${filename}">
+                       دانلود ↓
+                    </a>
+
+                </div>
+            </article>
+        `;
+    }).join('');
+}
 
 function selectCategory(category, element) {
     currentCategory = category;
 
     document.querySelectorAll('.category')
-        .forEach(el => el.classList.remove('active'));
+        .forEach(item => item.classList.remove('active'));
 
     element.classList.add('active');
-    filterFiles();
+
+    renderFiles();
 }
 
-function filterFiles() {
-    const query = document.getElementById('search')
-        .value.toLowerCase();
+document.getElementById('search')
+    .addEventListener('input', renderFiles);
 
-    let visible = 0;
+loadFiles();
 
-    document.querySelectorAll('.file').forEach(file => {
-        const category = file.dataset.category;
-        const matchesCategory =
-            currentCategory === 'all' ||
-            currentCategory === category;
-
-        const matchesSearch =
-            file.innerText.toLowerCase().includes(query);
-
-        const show = matchesCategory && matchesSearch;
-
-        file.style.display = show ? 'block' : 'none';
-
-        if (show) visible++;
-    });
-
-    document.getElementById('empty').style.display =
-        visible === 0 ? 'block' : 'none';
-}
 </script>
 
 </body>

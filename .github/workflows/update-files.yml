@@ -1,0 +1,105 @@
+
+name: Update File Archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'files/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate files.json
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("files")
+
+          categories = {
+              "reports": "گزارش‌ها و مستندات",
+              "design": "طراحی و گرافیک",
+              "data": "داده و تحلیل",
+              "software": "پروژه‌های نرم‌افزاری",
+              "university": "دانشگاه"
+          }
+
+          icons = {
+              ".pdf": "📄",
+              ".doc": "📝",
+              ".docx": "📝",
+              ".xls": "📊",
+              ".xlsx": "📊",
+              ".ppt": "📽️",
+              ".pptx": "📽️",
+              ".png": "🖼️",
+              ".jpg": "🖼️",
+              ".jpeg": "🖼️",
+              ".zip": "📦",
+              ".rar": "📦"
+          }
+
+          files = []
+
+          if root.exists():
+              for path in sorted(root.rglob("*")):
+                  if not path.is_file():
+                      continue
+
+                  if path.name.startswith("."):
+                      continue
+
+                  category = path.relative_to(root).parts[0]
+
+                  if category not in categories:
+                      continue
+
+                  ext = path.suffix.lower()
+
+                  title = path.stem.replace("-", " ").replace("_", " ")
+
+                  files.append({
+                      "title": title,
+                      "filename": path.name,
+                      "category": category,
+                      "categoryName": categories[category],
+                      "extension": ext,
+                      "icon": icons.get(ext, "📁"),
+                      "size": path.stat().st_size,
+                      "url": "/" + path.as_posix()
+                  })
+
+          with open("files.json", "w", encoding="utf-8") as f:
+              json.dump(files, f, ensure_ascii=False, indent=2)
+
+          print(f"Generated archive with {len(files)} files")
+          PY
+
+      - name: Commit archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add files.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update automatic file archive"
+            git push
+          else
+            echo "No archive changes"
+          fi

@@ -58,5 +58,15 @@
     "icon": "📄",
     "size": 3970987,
     "url": "/files/reports/content-report-fava-azar-1405.pdf"
+  },
+  {
+    "title": "XO PROJECT",
+    "filename": "XO PROJECT.zip",
+    "category": "software",
+    "categoryName": "پروژه‌های نرم‌افزاری",
+    "extension": ".zip",
+    "icon": "📦",
+    "size": 48334,
+    "url": "/files/software/XO PROJECT.zip"
   }
 ]

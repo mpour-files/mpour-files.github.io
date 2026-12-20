@@ -40,6 +40,36 @@
     "url": "/files/data/JalaliDate_AbolfazlMohammadpour.zip"
   },
   {
+    "title": "16Azar",
+    "filename": "16Azar.png",
+    "category": "design",
+    "categoryName": "طراحی و گرافیک",
+    "extension": ".png",
+    "icon": "🖼️",
+    "size": 2407484,
+    "url": "/files/design/16Azar.png"
+  },
+  {
+    "title": "Mother'sDay ver2",
+    "filename": "Mother'sDay-ver2.jpg",
+    "category": "design",
+    "categoryName": "طراحی و گرافیک",
+    "extension": ".jpg",
+    "icon": "🖼️",
+    "size": 856603,
+    "url": "/files/design/Mother'sDay-ver2.jpg"
+  },
+  {
+    "title": "shahadat hazrat zahra ver2",
+    "filename": "shahadat-hazrat-zahra_ver2.png",
+    "category": "design",
+    "categoryName": "طراحی و گرافیک",
+    "extension": ".png",
+    "icon": "🖼️",
+    "size": 3526360,
+    "url": "/files/design/shahadat-hazrat-zahra_ver2.png"
+  },
+  {
     "title": "Abolfazl Mohammadpour Resume (2)",
     "filename": "Abolfazl-Mohammadpour-Resume (2).pdf",
     "category": "reports",
